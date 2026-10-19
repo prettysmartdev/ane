@@ -7,7 +7,7 @@ Exec mode applies a single chord to a file and exits. It is designed for code ag
 ## Basic usage
 
 ```sh
-ane exec --chord "<chord>" <file>
+ane exec <file> "<chord>"
 ```
 
 The chord is applied to the file. A unified diff is written to stdout showing what changed. Yank chords output the selected text instead of a diff.
@@ -18,22 +18,22 @@ The chord is applied to the file. A unified diff is written to stdout showing wh
 
 ```sh
 # Change a specific line
-ane exec --chord "cels(target:5, value:\"new text\")" path/to/file.rs
+ane exec path/to/file.rs "cels(target:5, value:\"new text\")"
 
 # Delete a line
-ane exec --chord "dels(target:3)" path/to/file.rs
+ane exec path/to/file.rs "dels(target:3)"
 
 # Replace a function body
-ane exec --chord "cifc(target:init, value:\"    todo!()\")" src/main.rs
+ane exec src/main.rs "cifc(target:init, value:\"    todo!()\")"
 
 # Rename a function
-ane exec --chord "cifn(target:get_data, value:\"fetch_data\")" src/lib.rs
+ane exec src/lib.rs "cifn(target:get_data, value:\"fetch_data\")"
 
 # Yank (read) the entire file
-ane exec --chord "yebs" path/to/file.rs
+ane exec path/to/file.rs "yebs"
 
 # Long form works too
-ane exec --chord "ChangeInsideFunctionContents(target:foo, value:\"return 0;\")" path/to/file.rs
+ane exec path/to/file.rs "ChangeInsideFunctionContents(target:foo, value:\"return 0;\")"
 ```
 
 ---
@@ -43,9 +43,9 @@ ane exec --chord "ChangeInsideFunctionContents(target:foo, value:\"return 0;\")"
 Use `value:-` to read the replacement text from stdin. This avoids shell quoting issues with multiline content:
 
 ```sh
-echo "new body" | ane exec --chord "cifc(target:foo, value:-)" path/to/file.rs
+echo "new body" | ane exec path/to/file.rs "cifc(target:foo, value:-)"
 
-cat replacement.txt | ane exec --chord "cifc(target:init, value:-)" src/main.rs
+cat replacement.txt | ane exec src/main.rs "cifc(target:init, value:-)"
 ```
 
 ---
@@ -63,7 +63,7 @@ cat replacement.txt | ane exec --chord "cifc(target:init, value:-)" src/main.rs
 Not all chords are valid in exec mode. Jump chords (`j`) are rejected before any file I/O because the CLI has no cursor:
 
 ```sh
-ane exec --chord "jtfc" path/to/file.rs
+ane exec path/to/file.rs "jtfc"
 # Error: Jump action requires an interactive frontend; use ane in TUI mode
 ```
 
@@ -89,20 +89,20 @@ The skill file (under 400 tokens) teaches the agent ane's chord grammar so it ca
 
 ```sh
 # Discover what's in a file before editing
-ane exec --chord "lefd" src/server.rs                       # list function signatures
-ane exec --chord "lefn" src/server.rs                       # list function names only
+ane exec src/server.rs "lefd"                       # list function signatures
+ane exec src/server.rs "lefn"                       # list function names only
 
 # Read a function's contents (prefer over reading the whole file)
-ane exec --chord "yefc(target:handle_request)" src/server.rs
+ane exec src/server.rs "yefc(target:handle_request)"
 
 # Replace a function body with agent-generated code
-echo "$GENERATED_CODE" | ane exec --chord "cifc(target:handle_request, value:-)" src/server.rs
+echo "$GENERATED_CODE" | ane exec src/server.rs "cifc(target:handle_request, value:-)"
 
 # Add a new function after an existing one
-echo "$NEW_FUNCTION" | ane exec --chord "aefe(target:existing, value:-)" src/lib.rs
+echo "$NEW_FUNCTION" | ane exec src/lib.rs "aefe(target:existing, value:-)"
 
 # Delete a deprecated function
-ane exec --chord "defs(target:old_handler)" src/server.rs
+ane exec src/server.rs "defs(target:old_handler)"
 ```
 
 ### Append and Prepend line operations
@@ -111,16 +111,16 @@ For Line scope, the positional controls whether a new line is created:
 
 ```sh
 # aals — insert on a NEW LINE after the target line
-ane exec --chord "aals(target:10, value:\"    let x = 1;\")" src/main.rs
+ane exec src/main.rs "aals(target:10, value:\"    let x = 1;\")"
 
 # aels — append INLINE at the end of the target line (no newline)
-ane exec --chord "aels(target:10, value:\" // TODO\")" src/main.rs
+ane exec src/main.rs "aels(target:10, value:\" // TODO\")"
 
 # pbls — insert on a NEW LINE before the target line
-ane exec --chord "pbls(target:10, value:\"// section header\")" src/main.rs
+ane exec src/main.rs "pbls(target:10, value:\"// section header\")"
 
 # pels — prepend INLINE at the start of the target line (no newline)
-ane exec --chord "pels(target:10, value:\"/// \")" src/main.rs
+ane exec src/main.rs "pels(target:10, value:\"/// \")"
 ```
 
 ### Efficiency tips for agents

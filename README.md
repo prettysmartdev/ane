@@ -154,29 +154,29 @@ See [Using the TUI](docs/03-using-the-tui.md) for the full guide. See [Mouse Sel
 
 ```bash
 # Short form
-ane exec --chord "cifc(target:foo, value:\"return 0;\")" path/to/file.rs
+ane exec path/to/file.rs "cifc(target:foo, value:\"return 0;\")"
 
 # Long form
-ane exec --chord "ChangeInsideFunctionContents(target:foo, value:\"return 0;\")" path/to/file.rs
+ane exec path/to/file.rs "ChangeInsideFunctionContents(target:foo, value:\"return 0;\")"
 
 # Line operations (no LSP needed)
-ane exec --chord "cels(target:5, value:\"new text\")" path/to/file.rs
-ane exec --chord "dels(target:3)" path/to/file.rs
+ane exec path/to/file.rs "cels(target:5, value:\"new text\")"
+ane exec path/to/file.rs "dels(target:3)"
 
 # Discover functions before editing
-ane exec --chord "lefd" path/to/file.rs
+ane exec path/to/file.rs "lefd"
 
 # Read one function body (prefer over reading the whole file)
-ane exec --chord "yefc(target:foo)" path/to/file.rs
+ane exec path/to/file.rs "yefc(target:foo)"
 
 # Pipe value from stdin
-echo "new body" | ane exec --chord "cifc(target:foo, value:-)" path/to/file.rs
+echo "new body" | ane exec path/to/file.rs "cifc(target:foo, value:-)"
 
 # Append/Prepend on Line scope
-ane exec --chord "aals(target:10, value:\"new line\")" path/to/file.rs   # new line AFTER line 10
-ane exec --chord "aels(target:10, value:\" // note\")" path/to/file.rs   # inline at END of line 10
-ane exec --chord "pbls(target:10, value:\"// above\")" path/to/file.rs   # new line BEFORE line 10
-ane exec --chord "pels(target:10, value:\"/// \")" path/to/file.rs       # inline at START of line 10
+ane exec path/to/file.rs "aals(target:10, value:\"new line\")"   # new line AFTER line 10
+ane exec path/to/file.rs "aels(target:10, value:\" // note\")"   # inline at END of line 10
+ane exec path/to/file.rs "pbls(target:10, value:\"// above\")"   # new line BEFORE line 10
+ane exec path/to/file.rs "pels(target:10, value:\"/// \")"       # inline at START of line 10
 ```
 
 Exec mode outputs a unified diff to stdout showing what changed. Yank chords output the selected text. Prefer narrow scopes (`yefc`/`cifc` for one function) over broad ones (`yebs`/`cebs` for the whole file) to minimize output and reduce errors.

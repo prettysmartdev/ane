@@ -6,7 +6,7 @@ Purpose: Any AI coding agent that uses `ane exec` to read and modify files
 Model: any
 Provider: any
 Description:
-- Code agents invoke `ane exec --chord "<chord>" <path>` to make precise file edits
+- Code agents invoke `ane exec <path> "<chord>"` to make precise file edits
 - Chords use a 4-part system: Action + Positional + Scope + Component
 - Short form (e.g., `cifb`) minimizes token usage; long form (e.g., `ChangeInFunctionBody`) aids readability
 - Agents receive unified diff output to confirm what changed

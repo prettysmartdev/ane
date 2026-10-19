@@ -9,11 +9,11 @@ Storage location: $HOME/.ane/
 ### Command structure
 Top level command groups:
 - (default): Open the TUI editor (`ane .` or `ane path/to/file`)
-- exec: Execute a chord in headless mode (`ane exec --chord "cifb my_func new body" path/to/file`)
+- exec: Execute a chord in headless mode (`ane exec path/to/file "cifb my_func new body"`)
 
 ### Flag structure
 Flag guidance:
-- Use long flags with short aliases for common options (e.g. `--chord` / `-c`)
+- Use positional arguments for required exec inputs; the chord is the last positional argument
 - Flags should be self-documenting via clap's derive macros
 - Positional arguments for file/directory paths
 

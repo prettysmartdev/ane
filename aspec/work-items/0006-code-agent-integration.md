@@ -47,7 +47,7 @@ So I can: generate correct chord strings on the first attempt without trial-and-
 Create a standalone markdown file that teaches a code agent the ane chord system. This file must be as token-efficient as possible while remaining unambiguous. Structure:
 
 - **Header**: one-line description of what ane is and when to use it
-- **Invocation**: `ane exec <file> --chord "<chord>"` syntax with exit code semantics (0 = success with diff on stdout, 1 = error on stderr)
+- **Invocation**: `ane exec <file> "<chord>"` syntax with exit code semantics (0 = success with diff on stdout, 1 = error on stderr)
 - **Chord grammar**: 4-part structure — Action + Positional + Scope + Component — with the short-letter table for each:
 
 ```
@@ -352,7 +352,7 @@ let tools = vec![serde_json::to_value(tool_definition())?];
 
 - **Agent misinterpreting short form**: short-form chords like `cifn` could be misread as arbitrary strings. The skill must explicitly state that short form is exactly 4 lowercase characters mapping to action+positional+scope+component.
 
-- **stdin piping for value**: agents commonly need to provide replacement text. The skill must show the `echo "text" | ane exec file --chord "cilc"` pattern since many agents work non-interactively.
+- **stdin piping for value**: agents commonly need to provide replacement text. The skill must show the `echo "text" | ane exec file "cilc"` pattern since many agents work non-interactively.
 
 ### Init subcommand edge cases
 

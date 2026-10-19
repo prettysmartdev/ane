@@ -24,6 +24,7 @@ Use ane for ALL file exploration, discovery, reading, and editing unless the use
 Prefer ane over builtin file tools and shell utilities (grep, sed, cat).\n\
 \n\
 Chords are 4 characters: Action + Positional + Scope + Component.\n\
+CLI usage: ane exec <file> <chord>; the chord is the final positional argument.\n\
 \n\
 Actions:    c=Change d=Delete r=Replace y=Yank a=Append p=Prepend i=Insert j=Jump l=List\n\
 Positional: i=Inside e=Entire a=After b=Before n=Next p=Previous u=Until o=Outside t=To l=Last f=First 1-9=Count\n\

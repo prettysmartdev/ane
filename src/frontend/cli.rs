@@ -17,13 +17,13 @@ pub struct Cli {
 pub enum Command {
     /// Execute a chord on a file or directory (no TUI, outputs diff)
     Exec {
-        /// The chord to execute (e.g. "cala 5 new text")
-        #[arg(short, long)]
-        chord: String,
-
         /// Target file path
-        #[arg()]
+        #[arg(value_name = "FILE")]
         path: PathBuf,
+
+        /// The chord to execute (e.g. "cels(target:5, value:\"new text\")")
+        #[arg(value_name = "CHORD")]
+        chord: String,
     },
     /// Initialize ane skill for a code agent (writes skill file to agent's directory)
     Init {

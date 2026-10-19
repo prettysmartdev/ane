@@ -142,9 +142,8 @@ fn no_change_chord_produces_empty_stdout_and_zero_exit() {
     let output = Command::new(ANE_BIN)
         .args([
             "exec",
-            "--chord",
-            r#"cels(target:0, value:"hello world")"#,
             &f.path().to_string_lossy(),
+            r#"cels(target:0, value:"hello world")"#,
         ])
         .output()
         .expect("failed to run ane binary");
@@ -158,6 +157,26 @@ fn no_change_chord_produces_empty_stdout_and_zero_exit() {
         output.stdout.is_empty(),
         "expected empty stdout for no-change chord, got: {}",
         String::from_utf8_lossy(&output.stdout)
+    );
+}
+
+#[test]
+fn chord_flag_is_rejected() {
+    let f = temp_rs_file("hello world");
+
+    let output = Command::new(ANE_BIN)
+        .args([
+            "exec",
+            "--chord",
+            r#"cels(target:0, value:"hello world")"#,
+            &f.path().to_string_lossy(),
+        ])
+        .output()
+        .expect("failed to run ane binary");
+
+    assert!(
+        !output.status.success(),
+        "--chord should no longer be accepted"
     );
 }
 
@@ -207,9 +226,8 @@ fn binary_file_via_binary_exits_nonzero() {
     let output = Command::new(ANE_BIN)
         .args([
             "exec",
-            "--chord",
-            "cels(target:0, value:x)",
             &f.path().to_string_lossy(),
+            "cels(target:0, value:x)",
         ])
         .output()
         .expect("failed to run ane binary");
@@ -249,9 +267,8 @@ fn out_of_range_line_via_binary_exits_nonzero() {
     let output = Command::new(ANE_BIN)
         .args([
             "exec",
-            "--chord",
-            "cels(target:100, value:x)",
             &f.path().to_string_lossy(),
+            "cels(target:100, value:x)",
         ])
         .output()
         .expect("failed to run ane binary");
@@ -277,9 +294,8 @@ fn yank_writes_content_to_stdout_not_to_file() {
     let output = Command::new(ANE_BIN)
         .args([
             "exec",
-            "--chord",
-            "yels(target:0)",
             &f.path().to_string_lossy(),
+            "yels(target:0)",
         ])
         .output()
         .expect("failed to run ane binary");
@@ -306,9 +322,8 @@ fn end_to_end_smoke_test_diff_output_and_file_update() {
     let output = Command::new(ANE_BIN)
         .args([
             "exec",
-            "--chord",
-            r#"cels(target:0, value:"replaced first line")"#,
             &f.path().to_string_lossy(),
+            r#"cels(target:0, value:"replaced first line")"#,
         ])
         .output()
         .expect("failed to run ane binary");
@@ -356,9 +371,8 @@ fn binary_preserves_trailing_newline_when_present() {
     let output = Command::new(ANE_BIN)
         .args([
             "exec",
-            "--chord",
-            r#"cels(target:0, value:"fn other() {}")"#,
             &f.path().to_string_lossy(),
+            r#"cels(target:0, value:"fn other() {}")"#,
         ])
         .output()
         .expect("failed to run ane binary");
@@ -377,9 +391,8 @@ fn binary_preserves_absence_of_trailing_newline() {
     let output = Command::new(ANE_BIN)
         .args([
             "exec",
-            "--chord",
-            r#"cels(target:0, value:"fn other() {}")"#,
             &f.path().to_string_lossy(),
+            r#"cels(target:0, value:"fn other() {}")"#,
         ])
         .output()
         .expect("failed to run ane binary");
@@ -406,9 +419,8 @@ fn stdin_with_trailing_newline_matches_inline_value() {
     let mut child = Command::new(ANE_BIN)
         .args([
             "exec",
-            "--chord",
-            "cels(target:0, value:-)",
             &from_stdin.path().to_string_lossy(),
+            "cels(target:0, value:-)",
         ])
         .stdin(Stdio::piped())
         .stdout(Stdio::null())
@@ -428,9 +440,8 @@ fn stdin_with_trailing_newline_matches_inline_value() {
     let out_inline = Command::new(ANE_BIN)
         .args([
             "exec",
-            "--chord",
-            r#"cels(target:0, value:"piped value")"#,
             &from_inline.path().to_string_lossy(),
+            r#"cels(target:0, value:"piped value")"#,
         ])
         .output()
         .expect("failed to run ane binary");
@@ -455,9 +466,8 @@ fn stdin_sentinel_piped_content_replaces_value_parameter() {
     let mut child = Command::new(ANE_BIN)
         .args([
             "exec",
-            "--chord",
-            "cels(target:0, value:-)",
             &f.path().to_string_lossy(),
+            "cels(target:0, value:-)",
         ])
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -493,9 +503,8 @@ fn stdin_multiline_value_replaces_single_line() {
     let mut child = Command::new(ANE_BIN)
         .args([
             "exec",
-            "--chord",
-            "cels(target:0, value:-)",
             &f.path().to_string_lossy(),
+            "cels(target:0, value:-)",
         ])
         .stdin(Stdio::piped())
         .stdout(Stdio::null())
@@ -533,9 +542,8 @@ fn stdin_find_sentinel_pipes_find_pattern() {
     let mut child = Command::new(ANE_BIN)
         .args([
             "exec",
-            "--chord",
-            r#"rels(target:0, find:-, replace:"goodbye")"#,
             &f.path().to_string_lossy(),
+            r#"rels(target:0, find:-, replace:"goodbye")"#,
         ])
         .stdin(Stdio::piped())
         .stdout(Stdio::null())
@@ -567,9 +575,8 @@ fn stdin_replace_sentinel_pipes_replacement_text() {
     let mut child = Command::new(ANE_BIN)
         .args([
             "exec",
-            "--chord",
-            r#"rels(target:0, find:"hello", replace:-)"#,
             &f.path().to_string_lossy(),
+            r#"rels(target:0, find:"hello", replace:-)"#,
         ])
         .stdin(Stdio::piped())
         .stdout(Stdio::null())
@@ -601,9 +608,8 @@ fn stdin_target_sentinel_pipes_target_name() {
     let mut child = Command::new(ANE_BIN)
         .args([
             "exec",
-            "--chord",
-            r#"cels(target:-, value:"replaced")"#,
             &f.path().to_string_lossy(),
+            r#"cels(target:-, value:"replaced")"#,
         ])
         .stdin(Stdio::piped())
         .stdout(Stdio::null())

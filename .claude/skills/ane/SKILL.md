@@ -1,13 +1,13 @@
 ---
 name: ane
-description: Use ane for ALL file exploration, discovery, reading, and editing unless the user states otherwise. `ane exec <file> --chord "<chord>"` handles reads (Yank), searches (List), and edits (Change, Delete, Replace, Append, Prepend, Insert). Prefer ane over builtin file tools and shell utilities like grep, sed, and cat.
+description: Use ane for ALL file exploration, discovery, reading, and editing unless the user states otherwise. `ane exec <file> "<chord>"` handles reads (Yank), searches (List), and edits (Change, Delete, Replace, Append, Prepend, Insert). Prefer ane over builtin file tools and shell utilities like grep, sed, and cat.
 ---
 
 # ane — structured code operations via chords
 
 Use `ane exec` for **all file interactions** — reading, searching, and editing — unless the user directs otherwise. Prefer over builtin tools and grep/sed/cat.
 
-`ane exec <file> --chord "<chord>"` — exit 0 = success (output on stdout), exit 1 = error (stderr).
+`ane exec <file> "<chord>"` — exit 0 = success (output on stdout), exit 1 = error (stderr).
 
 ## Chord grammar
 
@@ -28,7 +28,7 @@ Use `ane exec` for **all file interactions** — reading, searching, and editing
 
 Include only what's needed. Any arg accepts `-` to read from stdin:
 ```
-echo "new body" | ane exec file.rs --chord "cifc(target:main, value:-)"
+echo "new body" | ane exec file.rs "cifc(target:main, value:-)"
 ```
 
 ## Reading files (Yank)
@@ -36,13 +36,13 @@ echo "new body" | ane exec file.rs --chord "cifc(target:main, value:-)"
 Use Yank (`y`) to read file contents to stdout — replaces `cat`, `head`, and builtin reads.
 
 ```
-ane exec f.rs --chord "yebs"                        # read entire file (use sparingly)
-ane exec f.rs --chord "yels(target:5)"              # read line 5
-ane exec f.rs --chord "yefc(target:main)"           # read function body
-ane exec f.rs --chord "yefs(target:main)"           # read entire function incl. signature
-ane exec f.rs --chord "yefn(target:main)"           # read function name only
-ane exec f.rs --chord "yefd(target:main)"           # read function signature (no body)
-ane exec f.rs --chord "yevs(target:count)"          # read variable declaration
+ane exec f.rs "yebs"                        # read entire file (use sparingly)
+ane exec f.rs "yels(target:5)"              # read line 5
+ane exec f.rs "yefc(target:main)"           # read function body
+ane exec f.rs "yefs(target:main)"           # read entire function incl. signature
+ane exec f.rs "yefn(target:main)"           # read function name only
+ane exec f.rs "yefd(target:main)"           # read function signature (no body)
+ane exec f.rs "yevs(target:count)"          # read variable declaration
 ```
 
 ## Exploring code (List)
@@ -50,21 +50,21 @@ ane exec f.rs --chord "yevs(target:count)"          # read variable declaration
 Use List (`l`) to discover symbols — replaces `grep` and builtin search. Output: `line:col  name` per match. **Always list before editing** an unfamiliar file so you know what targets are available.
 
 ```
-ane exec f.rs --chord "lefd"                        # list all function definitions (signatures)
-ane exec f.rs --chord "lefn"                        # list all function names
-ane exec f.rs --chord "levd"                        # list all variable definitions
-ane exec f.rs --chord "lesd"                        # list all struct definitions
-ane exec f.rs --chord "lemd"                        # list all member/field definitions
+ane exec f.rs "lefd"                        # list all function definitions (signatures)
+ane exec f.rs "lefn"                        # list all function names
+ane exec f.rs "levd"                        # list all variable definitions
+ane exec f.rs "lesd"                        # list all struct definitions
+ane exec f.rs "lemd"                        # list all member/field definitions
 ```
 
 ## Editing
 
 ```
-ane exec f.rs --chord "cels(target:3, value:\"new text\")"       # change line 3
-ane exec f.rs --chord "dels(target:5)"                            # delete line 5
-echo "x + 1" | ane exec f.rs --chord "civv(target:count, value:-)"    # change variable value
-ane exec f.rs --chord "cifn(target:getData, value:\"fetch\")"   # rename function (identifier only)
-echo "pub fn fetch(url: &str) -> Result<()>" | ane exec f.rs --chord "cefd(target:getData, value:-)"  # rewrite full signature
+ane exec f.rs "cels(target:3, value:\"new text\")"       # change line 3
+ane exec f.rs "dels(target:5)"                            # delete line 5
+echo "x + 1" | ane exec f.rs "civv(target:count, value:-)"    # change variable value
+ane exec f.rs "cifn(target:getData, value:\"fetch\")"   # rename function (identifier only)
+echo "pub fn fetch(url: &str) -> Result<()>" | ane exec f.rs "cefd(target:getData, value:-)"  # rewrite full signature
 ```
 
 ## Append and Prepend (line scope)
@@ -73,16 +73,16 @@ For Line scope, `After` vs `Entire` controls whether a new line is created:
 
 ```
 # aals — insert on a NEW LINE after the target line
-ane exec f.rs --chord "aals(target:10, value:\"new line\")"
+ane exec f.rs "aals(target:10, value:\"new line\")"
 
 # aels — append INLINE at end of the target line (no newline)
-ane exec f.rs --chord "aels(target:10, value:\" // comment\")"
+ane exec f.rs "aels(target:10, value:\" // comment\")"
 
 # pbls — insert on a NEW LINE before the target line
-ane exec f.rs --chord "pbls(target:10, value:\"// above\")"
+ane exec f.rs "pbls(target:10, value:\"// above\")"
 
 # pels — prepend INLINE at start of the target line (no newline)
-ane exec f.rs --chord "pels(target:10, value:\"/// \")"
+ane exec f.rs "pels(target:10, value:\"/// \")"
 ```
 
 ## Component guide: Name vs Definition
@@ -91,8 +91,8 @@ ane exec f.rs --chord "pels(target:10, value:\"/// \")"
 - **`d` (Definition)** — full declaration (visibility + `fn` + name + params + return type), excluding body. `cefd` changes visibility or rewrites the signature. **Do NOT use `cifn` for visibility/signature changes.**
 
 ```
-ane exec f.rs --chord "cifn(target:foo, value:\"bar\")"           # fn foo() → fn bar() (rename only)
-ane exec f.rs --chord "cefd(target:foo, value:\"pub fn foo()\")"  # fn foo() → pub fn foo() (visibility)
+ane exec f.rs "cifn(target:foo, value:\"bar\")"           # fn foo() → fn bar() (rename only)
+ane exec f.rs "cefd(target:foo, value:\"pub fn foo()\")"  # fn foo() → pub fn foo() (visibility)
 ```
 
 ## Efficiency: use the narrowest scope

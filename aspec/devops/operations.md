@@ -7,7 +7,7 @@ Installation:
 
 Setup and run:
 - No setup required — run `ane` to open the current directory, or `ane <path>` for a specific file/directory
-- For agent use: `ane exec --chord "<chord>" <path>`
+- For agent use: `ane exec <path> "<chord>"`
 
 Environment variables:
 - None required for basic operation

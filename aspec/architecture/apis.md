@@ -72,7 +72,7 @@ Authentication:
 - N/A — ane is a local binary. LSP integration is local-only (no network beyond language server downloads).
 
 Conventions:
-- Exec mode reads chord from --chord flag, file path as positional arg
+- Exec mode reads the file path as the first positional arg and the chord as the final positional arg
 - Output is always unified diff format on stdout
 - Errors go to stderr
 - Exit code 0 on success, non-zero on failure
